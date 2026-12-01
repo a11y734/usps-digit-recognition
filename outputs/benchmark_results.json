@@ -1,0 +1,159 @@
+{
+  "dataset": {
+    "name": "USPS Handwritten Digits",
+    "train_samples": 7291,
+    "test_samples": 2007,
+    "image_shape": [
+      16,
+      16
+    ]
+  },
+  "svd_rank_sweep": {
+    "1": 0.817638,
+    "2": 0.892875,
+    "4": 0.920279,
+    "6": 0.929746,
+    "8": 0.938216,
+    "12": 0.940209,
+    "16": 0.942202,
+    "20": 0.936223,
+    "24": 0.934728,
+    "32": 0.926756
+  },
+  "hosvd_sweep": {
+    "r3_list": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32
+    ],
+    "curves": {
+      "HOSVD (r1=8, r2=8)": [
+        0.920279,
+        0.937718,
+        0.939711,
+        0.943199,
+        0.935227,
+        0.929746,
+        0.917289
+      ],
+      "HOSVD (r1=10, r2=10)": [
+        0.920279,
+        0.938216,
+        0.940209,
+        0.942202,
+        0.936223,
+        0.93423,
+        0.925262
+      ],
+      "HOSVD (r1=12, r2=12)": [
+        0.920279,
+        0.938216,
+        0.940209,
+        0.942202,
+        0.936223,
+        0.934728,
+        0.926258
+      ],
+      "HOSVD (r1=14, r2=14)": [
+        0.920279,
+        0.938216,
+        0.940209,
+        0.942202,
+        0.936223,
+        0.934728,
+        0.926756
+      ]
+    },
+    "best_config": {
+      "r1": 8,
+      "r2": 8,
+      "r3": 16
+    }
+  },
+  "results": [
+    {
+      "model": "Mean",
+      "category": "Linear / Subspace",
+      "test_accuracy": 0.8161434977578476,
+      "macro_f1": 0.8070098240307149,
+      "train_time_sec": 0.022,
+      "infer_time_sec": 0.0324,
+      "params": 2560,
+      "config": "Euclidean centroid (10 x 256)"
+    },
+    {
+      "model": "SVD",
+      "category": "Linear / Subspace",
+      "test_accuracy": 0.9422022919780767,
+      "macro_f1": 0.9378505996767496,
+      "train_time_sec": 0.5746,
+      "infer_time_sec": 0.0078,
+      "params": 40960,
+      "config": "rank k=16"
+    },
+    {
+      "model": "HOSVD",
+      "category": "Tensor / Subspace",
+      "test_accuracy": 0.9431988041853513,
+      "macro_f1": 0.939516625264203,
+      "train_time_sec": 0.6326,
+      "infer_time_sec": 1.0838,
+      "params": 12800,
+      "config": "r1=8, r2=8, r3=16"
+    },
+    {
+      "model": "k-NN (k=3)",
+      "category": "Classical ML",
+      "test_accuracy": 0.9496761335326358,
+      "macro_f1": 0.9458232337424267,
+      "train_time_sec": 0.01,
+      "infer_time_sec": 2.4766,
+      "params": null,
+      "config": "k=3, distance-weighted"
+    },
+    {
+      "model": "RBF-SVM",
+      "category": "Classical ML",
+      "test_accuracy": 0.9551569506726457,
+      "macro_f1": 0.9515780983160796,
+      "train_time_sec": 5.5748,
+      "infer_time_sec": 0.6463,
+      "params": null,
+      "config": "RBF kernel, C=10"
+    },
+    {
+      "model": "MLP (Neural Net)",
+      "category": "Neural Network",
+      "test_accuracy": 0.9621325361235675,
+      "macro_f1": 0.9596516521397099,
+      "train_time_sec": 8.9446,
+      "infer_time_sec": 0.0024,
+      "params": 100746,
+      "config": "256-256-128-10 + Aug (20 ep)"
+    },
+    {
+      "model": "CNN (ConvNet)",
+      "category": "Neural Network",
+      "test_accuracy": 0.9780767314399601,
+      "macro_f1": 0.9770506878502403,
+      "train_time_sec": 44.0558,
+      "infer_time_sec": 0.182,
+      "params": 198122,
+      "config": "4xConv2d + BN + Aug (20 ep)"
+    },
+    {
+      "model": "Mini-ResNet",
+      "category": "Neural Network",
+      "test_accuracy": 0.9805680119581465,
+      "macro_f1": 0.9800931590406032,
+      "train_time_sec": 81.2756,
+      "infer_time_sec": 0.2599,
+      "params": 222570,
+      "config": "3xResBlock + GAP + Aug (20 ep)"
+    }
+  ]
+}
